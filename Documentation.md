@@ -26,3 +26,9 @@ This task produces static visualization of the trajectories and spatial densitie
 *	Density heatmaps: The 2D histograms of all the visited points are calculated to show the spatial density.
     *	In 2D, it makes 2 heatmaps, a linear version that is a simple heat map and a log-scale version, that highlights the unvisited cells for comparison and better visuals.
     *	In 3D, it generates 3 seperate log-scale heatmaps for each coordinate pair (x-y, x-z, y-z).
+## Task 4 - Probability distribution
+This task simulates random walks on 2D and 3D lattices to determine the probability distribution of ending distance k from the origin, then fits and visualizes the theoretical distribution.
+* 	The end_dist function simulates N=10^6 walkers and 10^4 steps for each walker both for 2D and for 3D, using multinomial sampling. It computes the net displacement per axis and returns to the origin with Manhattan distance k.
+* The pmf function calculates the empirical probability distribution of being k steps away. It filters by parity to account for lattice constraints where distances can only change by steps of 2.
+* The distribution fits the non-zero empirical distances against the theoretical continuous distributions. The Rayleigh distribution for 2D and a Maxwell distribution for 3D with location parameter fixed at zero. The fitted PDF is scaled by 2 to match the parity spacing.
+* The empirical probability distribution is plotted alongside the theoretical distribution for both 2D and 3D.  
